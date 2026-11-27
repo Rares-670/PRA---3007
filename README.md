@@ -25,10 +25,10 @@ The following selected genes are used as input for the pathway analysis:
 |---|---|
 | Duchenne muscular dystrophy | DMD |
 | Becker muscular dystrophy | DMD |
-| Limb-girdle muscular dystrophy | SGCA, SGCB, SGCG, SGCD, CAPN3, DYSF, FKRP, ANO5, LMNA |
+| Limb-girdle muscular dystrophy | ANO5, BVES, CAPN3, COL6A1, COL6A2, COL6A3, CRPPA, DNAJB6, DYSF, FKRP, FKTN, GMPPB, LAMA2, POGLUT1, POMGNT2, POMT1, POMT2, SGCA, SGCB, SGCD, SGCG, TCAP, TRAPPC11, TRIM32, TTN FKRP, ANO5, LMNA |
 | Facioscapulohumeral muscular dystrophy | DUX4, SMCHD1, DNMT3B |
 | Myotonic dystrophy | DMPK, CNBP |
-
+Genes were included if an authoritative source (ClinGen for limb-girdle muscular dystrophy; GeneReviews for FSHD and the other diseases) classifies them as a cause of the disease with strong evidence. Genes supported by a single reported case (e.g. LRIF1 in FSHD) were excluded.
 Brief biological background:
 - **DMD:** Encodes dystrophin, essential for muscle fibre stability. Mutations cause Duchenne and Becker muscular dystrophy.
 - **LGMD genes:** Involved in muscle membrane stability, repair, structural integrity and maintenance.
@@ -51,3 +51,6 @@ Brief biological background:
 - Identify biological pathways shared between different diseases.
 - Highlight potential common biological processes despite differences in their genetic causes.
 - Present the findings through an interactive website.
+
+### Refereces: 
+- https://www.ncbi.nlm.nih.gov/books/NBK1443/

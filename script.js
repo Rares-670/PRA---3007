@@ -33,7 +33,8 @@ function buildQuery(genes) {
     SELECT DISTINCT ?symbol ?pathway ?title
     WHERE {
       VALUES ?entrez { ${ids} }
-      ?gene a wp:GeneProduct ;
+      VALUES ?nodeType { wp:GeneProduct wp:Protein } 
+      ?gene a ?nodeType ;
             rdfs:label ?symbol ;
             wp:bdbEntrezGene ?entrez ;
             dcterms:isPartOf ?pathway .
