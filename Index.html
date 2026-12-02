@@ -1,91 +1,93 @@
 <!DOCTYPE html>
+<!-- This line tells the browser that this file is a modern HTML5 page. -->
 <html lang="en">
 <head>
+  <!-- The <head> holds information ABOUT the page. Nothing in here is shown on the page itself. -->
+
+  <!-- Lets the page show special characters correctly -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- The text shown on the browser tab -->
   <title>Muscular dystrophies: genes and shared pathways</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Loads our CSS file (style.css), which controls how the page looks -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header>
-    <div class="inner">
-      <h1>Muscular dystrophies: genes and shared pathways</h1>
-      <p>How do different muscular dystrophies compare in their associated
-         genes, and which biological processes are shared between them?
-         Data: WikiPathways (SPARQL).</p>
-    </div>
-  </header>
+  <!-- The <body> holds everything that is shown on the page. -->
 
-  <main>
+  <h1>Muscular dystrophies: genes and shared pathways</h1>
+  <p>How do different muscular dystrophies compare in their associated
+     genes, and which biological processes are shared between them?
+     Data: WikiPathways (SPARQL).</p>
 
-    <section class="intro">
-      <h2>Introduction</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-         eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-         nisi ut aliquip ex ea commodo consequat.</p>
-    </section>
+  <!-- ===== Introduction (placeholder text, still to be written) ===== -->
+  <section>
+    <h2>Introduction</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+       eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+       nisi ut aliquip ex ea commodo consequat.</p>
+  </section>
 
-    <section class="howto">
-      <h2>How to use this page</h2>
-      <ol>
-        <li>Click Load data from WikiPathways to retrieve biological pathway information using SPARQL queries.</li>
-    </section>
+  <!-- ===== Loading message =====
+       script.js writes "Loading...", "Done." or an error message into this
+       empty <p>. We find it by its id ("status"). -->
+  <p id="status"></p>
 
-    <div class="controls">
-      <button id="runBtn">Load data from WikiPathways</button>
-      <span id="status"></span>
-    </div>
+  <!-- ===== Section 1: gene table =====
+       The table itself is created by script.js and placed inside the
+       empty <div id="geneTable"> below. -->
+  <section>
+    <h2>1. Genes per disease and the pathways they appear in</h2>
+    <p class="caption">Each row is one disease. "Genes (input)" are the genes
+       I chose for that disease. "Genes found in WikiPathways" are the ones
+       of those genes that appear in at least one human pathway. "Number of
+       pathways" is how many different pathways those genes appear in.</p>
+    <div id="geneTable"></div>
+  </section>
 
-    <section>
-      <h2>1. Genes per disease and the pathways they appear in</h2>
-      <!-- TEXT 3: how to read this table -->
-      <p class="caption">The first row shows the respective studied diseases, then the second row shows the genes driving the main pathological pathways. Following that their gene name in Wikipathways. Finally as a last row the number of pathways associated with each gene. </p>
-      <div id="geneTable"></div>
-    </section>
+  <!-- ===== Section 2: shared pathways table (also created by script.js) ===== -->
+  <section>
+    <h2>2. Pathways shared by 2 or more diseases</h2>
+    <p class="caption">This table shows the pathways that are common to two
+       or more muscular dystrophy types.</p>
+    <div id="sharedTable"></div>
+  </section>
 
-    <section>
-      <h2>2. Pathways shared by 2 or more diseases</h2>
-      <p class="caption">This table shows the pathways that are common to two or more muscular dystrophy types.</p>
-      <div id="sharedTable"></div>
-    </section>
+  <!-- ===== Section 3: D3.js bar chart =====
+       The chart (an <svg> picture) is drawn by D3 inside <div id="barChart">. -->
+  <section>
+    <h2>3. Pathways per disease</h2>
+    <p class="caption">D3.js bar chart of the number of pathways associated
+       with each muscular dystrophy type.</p>
+    <div id="barChart"></div>
+  </section>
 
-    <section>
-      <h2>3. Pathways per disease</h2>
-      <p class="caption">D3.js visualization of pathways associated with each muscular dystrophy type.</p>
-      <div id="barChart" class="chart"></div>
-    </section>
+  <!-- ===== Results and limitations (placeholder text, still to be written) ===== -->
+  <section>
+    <h2>What the results show</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+       eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+  </section>
 
-    <section>
-      <h2>4. Shared pathways heatmap</h2>
-      <p class="caption">D3.js heatmap showing the overlap of pathways across different muscular dystrophy types.</p>
-      <div id="heatmap" class="chart"></div>
-    </section>
+  <section>
+    <h2>Limitations</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+       eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+  </section>
 
-    <section>
-      <h2>What the results show</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-         eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-    </section>
+  <!-- ===== Footer ===== -->
+  <p>Data source: WikiPathways SPARQL endpoint. Lorem ipsum dolor sit amet.</p>
+  <p>PRA3006 Programming in the Life Sciences. Lorem ipsum dolor sit amet.</p>
 
-    <section>
-      <h2>Limitations</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-         eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="inner">
-      <p>Data source: WikiPathways SPARQL endpoint. Lorem ipsum dolor sit amet.</p>
-      <p>PRA3006 Programming in the Life Sciences. Lorem ipsum dolor sit amet.</p>
-    </div>
-  </footer>
-
+  <!-- ===== Scripts =====
+       The order matters. The scripts are at the END of the body so that the
+       empty <div>s above already exist when the code runs.
+       1) D3.js: a ready-made library (from the internet) for drawing charts.
+          It must load first, because script.js uses it.
+       2) script.js: our own code. -->
   <script src="https://d3js.org/d3.v7.min.js"></script>
   <script src="script.js"></script>
 </body>
