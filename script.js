@@ -5,8 +5,9 @@
 //   1. Stores the diseases and their genes (the data we start from).
 //   2. For each disease, asks WikiPathways (using a SPARQL query) which
 //      pathways those genes appear in.
-//   3. Shows the answers in two tables.
+//   3. Shows the pathways shared by 2 or more diseases in a table.
 //   4. Draws a D3.js bar chart (number of pathways per disease).
+//      Hovering over a bar shows how many genes that disease has.
 //   5. Starts all of this automatically when the page opens.
 // =====================================================================
 
@@ -148,16 +149,6 @@ function addIfMissing(list, item) {
   }
 }
 
-// Takes the list of gene objects and returns only their symbols as text,
-// for example "SGCA, SGCB, SGCG"
-function getSymbols(genes) {
-  const symbols = [];
-  for (const gene of genes) {
-    symbols.push(gene.symbol);
-  }
-  return symbols.join(", ");
-}
-
 
 // ---------------------------------------------------------------------
 // PART 4: THE MAIN FUNCTION (runs the whole page)
@@ -204,17 +195,21 @@ async function main() {
         addIfMissing(pathwayGenes[title], symbol);
       }
 
-      // Save a summary of this disease for the table and the chart
+      // Save a summary of this disease for the chart:
+      //   count          = number of pathways (the bar length)
+      //   genesInput     = how many genes we chose for this disease
+      //   genesFound     = how many of those genes WikiPathways knows
+      //   genesFoundList = the names of those genes
       diseaseSummary.push({
         disease: diseaseName,
-        genesInput: getSymbols(genes),
-        genesFound: genesFound.join(", "),
-        count: pathwaysFound.length
+        count: pathwaysFound.length,
+        genesInput: genes.length,
+        genesFound: genesFound.length,
+        genesFoundList: genesFound.join(", ")
       });
     }
 
     // Everything is collected, so now show it on the page
-    showGeneTable(diseaseSummary);
     showSharedTable(pathwayDiseases, pathwayGenes);
     drawBarChart(diseaseSummary);
 
@@ -228,33 +223,11 @@ async function main() {
 
 
 // ---------------------------------------------------------------------
-// PART 5: THE TABLES
+// PART 5: THE SHARED-PATHWAYS TABLE
 // ---------------------------------------------------------------------
 
-// Builds table 1 (one row per disease) and puts it in <div id="geneTable">
-function showGeneTable(diseaseSummary) {
-  // Start with the header row, written as HTML text
-  let html = "<table><tr><th>Disease</th><th>Genes (input)</th>" +
-             "<th>Genes found in WikiPathways</th><th>Number of pathways</th></tr>";
-
-  // Add one table row (<tr>) with four cells (<td>) for every disease
-  for (const item of diseaseSummary) {
-    let found = item.genesFound;
-    if (found === "") {
-      found = "none found";
-    }
-    html = html + "<tr><td>" + item.disease + "</td>" +
-                  "<td>" + item.genesInput + "</td>" +
-                  "<td>" + found + "</td>" +
-                  "<td>" + item.count + "</td></tr>";
-  }
-  html = html + "</table>";
-
-  // Put the finished HTML into the empty <div> on the page
-  document.getElementById("geneTable").innerHTML = html;
-}
-
-// Builds table 2 (pathways that belong to 2 or more diseases)
+// Builds the table of pathways that belong to 2 or more diseases
+// and puts it in <div id="sharedTable">
 function showSharedTable(pathwayDiseases, pathwayGenes) {
   let html = "<table><tr><th>Pathway</th><th>Diseases</th>" +
              "<th>Genes involved</th></tr>";
@@ -287,7 +260,7 @@ function showSharedTable(pathwayDiseases, pathwayGenes) {
 // ---------------------------------------------------------------------
 
 // Draws a horizontal bar chart. "data" is a list like:
-//   [ { disease: "Duchenne muscular dystrophy", count: 12 }, ... ]
+//   [ { disease: "Duchenne muscular dystrophy", count: 12, genesFound: 1, ... }, ... ]
 // D3 turns each item of that list into one bar.
 function drawBarChart(data) {
   // The chart size in pixels. The margins are empty space around the bars,
@@ -341,7 +314,14 @@ function drawBarChart(data) {
     .attr("y", d => y(d.disease))          // vertical position from the y scale
     .attr("width", d => x(d.count))        // bar length from the x scale
     .attr("height", y.bandwidth())         // thickness of each bar
-    .attr("fill", "steelblue");            // bar colour
+    .attr("fill", "#4b2e83")               // bar colour (dark purple, same as the titles)
+    // HOVER TEXT: a <title> element inside a shape is shown by the browser
+    // as a small box when the mouse rests on it. "\n" starts a new line.
+    .append("title")
+    .text(d => d.disease + "\n" +
+               "Pathways: " + d.count + "\n" +
+               "Genes: " + d.genesFound + " of " + d.genesInput + " found in WikiPathways\n" +
+               d.genesFoundList);
 
   // The text label under the x axis
   svg.append("text")

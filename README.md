@@ -44,14 +44,14 @@ Brief biological background:
 - Use NCBI Gene identifiers to map genes to WikiPathways.
 - Generate disease-specific SPARQL queries to retrieve associated human biological pathways.
 - Process results to identify genes found, pathway counts and shared pathways.
-- Use JavaScript and D3.js to show the results as two tables and a bar chart. The page loads the data automatically when it is opened.
+- Use JavaScript and D3.js to show the results as a table of shared pathways and a bar chart (hover over a bar to see the gene counts). The page loads the data automatically when it is opened.
 
 **Data source:** [WikiPathways SPARQL endpoint](https://sparql.wikipathways.org/sparql)
 
 ### 5. Project Files
 - `index.html`: the structure and text of the webpage.
 - `style.css`: basic styling (font, layout, tables).
-- `script.js`: the gene data, the SPARQL query, the tables and the D3.js bar chart.
+- `script.js`: the gene data, the SPARQL query, the shared-pathways table and the D3.js bar chart.
 
 ### 6. Expected Outcome
 - Compare the genetic and pathway profiles of five muscular dystrophies.
