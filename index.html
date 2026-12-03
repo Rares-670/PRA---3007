@@ -25,8 +25,8 @@
   <!-- ===== Introduction (placeholder text, still to be written) ===== -->
   <section>
     <h2>Introduction</h2>
-    <p>Muscular dystrophies are a group of inherited diseases in which muscles gradually weaken. Although they all have a broadly similar phenotype, they are caused by mutations in different genes. For example, Duchenne and Becker muscular dystrophy are both caused by the same DMD gene, which codes for the protein dystrophin that keeps muscle fibres stable. Facioscapulohumeral muscular dystrophy involves genes that control gene expression, and myotonic dystrophy involves genes linked to faulty RNA processing. </p>
-    <p>This project asks: how do different muscular dystrophies relate to each other in their associated genes, and which biological processes are shared between them? To answer this, I chose genes for five muscular dystrophies and used SPARQL queries on WikiPathways, a database of biological pathways, to find the human pathways each disease's genes appear in. The results are shown in two tables and a D3.js bar chart.</p>
+    <p>Muscular dystrophies are diseases that gradually weaken the muscles, while they all have a broadly similar phenotype they are all caused by different biological mechanisms and genes. This project uses SPARQL queries on WikiPathways to find the biological pathways to their respective genes, it then compares them to see which pathways the diseases share.
+</p>
   </section>
 
   <!-- ===== Loading message =====
@@ -34,30 +34,20 @@
        empty <p>. We find it by its id ("status"). -->
   <p id="status"></p>
 
-  <!-- ===== Section 1: gene table =====
-       The table itself is created by script.js and placed inside the
-       empty <div id="geneTable"> below. -->
+  <!-- ===== Section 1: shared pathways table =====
+       The table is created by script.js and placed inside the empty
+       <div id="sharedTable"> below. -->
   <section>
-    <h2>1. Genes per disease and the pathways they appear in</h2>
-    <p class="caption">Each row is one disease. "Genes (input)" are the genes
-       I chose for that disease. "Genes found in WikiPathways" are the ones
-       of those genes that appear in at least one human pathway. "Number of
-       pathways" is how many different pathways those genes appear in.</p>
-    <div id="geneTable"></div>
-  </section>
-
-  <!-- ===== Section 2: shared pathways table (also created by script.js) ===== -->
-  <section>
-    <h2>2. Pathways shared by 2 or more diseases</h2>
+    <h2>1. Pathways shared by 2 or more diseases</h2>
     <p class="caption">This table shows the pathways that are common to two
        or more muscular dystrophy types.</p>
     <div id="sharedTable"></div>
   </section>
 
-  <!-- ===== Section 3: D3.js bar chart =====
+  <!-- ===== Section 2: D3.js bar chart =====
        The chart (an <svg> picture) is drawn by D3 inside <div id="barChart">. -->
   <section>
-    <h2>3. Pathways per disease</h2>
+    <h2>2. Pathways per disease</h2>
     <p class="caption">D3.js bar chart of the number of pathways associated
        with each muscular dystrophy type.</p>
     <div id="barChart"></div>
@@ -66,21 +56,21 @@
   <!-- ===== Results and limitations (placeholder text, still to be written) ===== -->
   <section>
     <h2>What the results show</h2>
-    <p>The bar chart and Table 1 show that Limb-girdle muscular dystrophy has the most associated pathways (18), while Myotonic dystrophy has the fewest (1). Duchenne and Becker muscular dystrophy have identical results (6 pathways), because both are linked to the same gene, DMD.</p>
-    <p>Table 2 shows that 7 pathways are shared by two or more diseases. This suggests that, despite their different genetic causes, these diseases may affect some common biological processes.</p>
+    <p>The bar chart and Table 1 show that Limb-girdle muscular dystrophy has the most associated pathways (18), while Myotonic dystrophy has the fewest (1). Duchenne and Becker muscular dystrophy have identical results (6 pathways), because both are linked to the same gene, DMD.
+</p>
   </section>
 
   <section>
     <h2>Limitations</h2>
-    <p>WikiPathways does not cover every gene equally. Well-studied genes such as DMD appear in more pathways, and some genes, may appear in few or none. A higher pathway might only mean that a gene has been studied more and not how relevant it actually is to the disease.</p>
-    <p>Duchenne and Becker cannot be told apart in this analysis because they use the same gene.
+    <p>WikiPathways does not cover every gene equally. Well-studied genes such as DMD appear in more pathways, and some genes, may appear in few or none. A higher pathway might only mean that a gene has been studied more and not how relevant it actually is to the disease.
 </p>
-  </section>
+    <p>Table 1 shows that 7 pathways are shared by two or more diseases. This suggests that, despite their different genetic causes, these diseases may affect some common biological processes.
+</p>
   </section>
 
   <!-- ===== Footer ===== -->
   <p>Data source: WikiPathways SPARQL endpoint.</p>
-  <p>PRA3006 Programming in the Life Sciences.</p>
+  <p>PRA3006 Programming in the Life Sciences. </p>
 
   <!-- ===== Scripts =====
        The order matters. The scripts are at the END of the body so that the

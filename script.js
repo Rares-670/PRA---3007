@@ -213,7 +213,7 @@ async function main() {
     showSharedTable(pathwayDiseases, pathwayGenes);
     drawBarChart(diseaseSummary);
 
-    status.textContent = "Done.";
+    status.textContent = "Data loaded.";
   } catch (error) {
     // Something went wrong: show the error on the page and in the console
     status.textContent = "Error: " + error.message;
@@ -315,13 +315,7 @@ function drawBarChart(data) {
     .attr("width", d => x(d.count))        // bar length from the x scale
     .attr("height", y.bandwidth())         // thickness of each bar
     .attr("fill", "#4b2e83")               // bar colour (dark purple, same as the titles)
-    // HOVER TEXT: a <title> element inside a shape is shown by the browser
-    // as a small box when the mouse rests on it. "\n" starts a new line.
-    .append("title")
-    .text(d => d.disease + "\n" +
-               "Pathways: " + d.count + "\n" +
-               "Genes: " + d.genesFound + " of " + d.genesInput + " found in WikiPathways\n" +
-               d.genesFoundList);
+    
 
   // The text label under the x axis
   svg.append("text")
@@ -337,5 +331,4 @@ function drawBarChart(data) {
 // ---------------------------------------------------------------------
 
 // Run the main function as soon as the page has loaded.
-// (This replaces the old "Load data" button.)
 main();

@@ -29,22 +29,17 @@ The following selected genes are used as input for the pathway analysis:
 | Facioscapulohumeral muscular dystrophy | DUX4, SMCHD1, DNMT3B |
 | Myotonic dystrophy | DMPK, CNBP |
 
-Genes were included if an authoritative source (ClinGen for limb-girdle muscular dystrophy; GeneReviews for FSHD and the other diseases) classifies them as a cause of the disease with strong evidence. Genes supported by a single reported case (e.g. LRIF1 in FSHD) were excluded.
 
-Brief biological background:
-- **DMD:** Encodes dystrophin, essential for muscle fibre stability. Mutations cause Duchenne and Becker muscular dystrophy.
-- **LGMD genes:** Involved in muscle membrane stability, repair, structural integrity and maintenance.
-- **FSHD genes:** Involved in epigenetic regulation and abnormal DUX4 expression.
-- **DM genes:** DMPK and CNBP are associated with toxic RNA production and disrupted RNA processing.
+Genes were chosen on based on acadmeic literature in (ClinGen and Genereviews) if they were classified as a cause of the disease wiht strong evidence. 
 
-*The selected genes represent a subset of known disease-associated genes, rather than an exhaustive list.*
+
 
 ### 4. Methodology
 - Select five muscular dystrophies and their associated genes.
 - Use NCBI Gene identifiers to map genes to WikiPathways.
 - Generate disease-specific SPARQL queries to retrieve associated human biological pathways.
 - Process results to identify genes found, pathway counts and shared pathways.
-- Use JavaScript and D3.js to show the results as a table of shared pathways and a bar chart (hover over a bar to see the gene counts). The page loads the data automatically when it is opened.
+- Use JavaScript and D3.js to show the results as a table of shared pathways and a bar chart 
 
 **Data source:** [WikiPathways SPARQL endpoint](https://sparql.wikipathways.org/sparql)
 
